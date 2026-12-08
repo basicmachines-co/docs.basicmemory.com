@@ -9,6 +9,19 @@ export default defineNuxtConfig({
   ogImage: {
     zeroRuntime: false,
   },
+  // The only robots.txt source in this repository. Docus declares its own
+  // `User-agent: *` group, and Nuxt appends this layer's groups to it, so
+  // setting a group here would print the block twice. Add the content signal
+  // to the group that already exists instead.
+  robots: {
+    sitemap: 'https://docs.basicmemory.com/sitemap.xml',
+  },
+  hooks: {
+    'robots:config': (config: { groups: Array<{ userAgent: string[], contentSignal?: string[] }> }) => {
+      const star = config.groups.find(g => g.userAgent.length === 1 && g.userAgent[0] === '*')
+      if (star) star.contentSignal = ['search=yes', 'ai-input=yes', 'ai-train=yes']
+    },
+  },
   routeRules: {
     '/': { redirect: { to: '/welcome', statusCode: 301 } },
     '/start-here/getting-started': { redirect: { to: '/local/getting-started', statusCode: 301 } },
