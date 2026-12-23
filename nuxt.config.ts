@@ -28,6 +28,7 @@ export default defineNuxtConfig({
     '/start-here/why-basic-memory': { redirect: { to: '/start-here/what-is-basic-memory', statusCode: 301 } },
     '/changelog': { redirect: { to: '/whats-new/changelog', statusCode: 301 } },
     '/whats-new/v0.22.0': { redirect: { to: '/whats-new/changelog', statusCode: 301 } },
+    '/reference/migrating-to-1-0': { redirect: { to: '/whats-new/basic-memory-1-1', statusCode: 301 } },
     '/reference/v0.19-migration': { redirect: { to: '/whats-new/changelog', statusCode: 301 } },
     '/cloud/edit-locally-and-in-the-app': { redirect: { to: '/cloud/cloud-sync', statusCode: 301 } },
     '/cloud/user-guide': { redirect: { to: '/cloud/cloud-guide', statusCode: 301 } },
