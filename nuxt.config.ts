@@ -53,13 +53,6 @@ export default defineNuxtConfig({
           content: '68D1B3FDD385F6EE2A92C3711AA66E4A',
         },
       ],
-      script: [
-        {
-          src: 'https://cloud.umami.is/script.js',
-          defer: true,
-          'data-website-id': '8d51086e-5c67-401e-97b0-b24706a6d4f3',
-        },
-      ],
     },
   },
   site: {
